@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santhosh Varkey | Arattu Annan Official</title>
+    <!-- തത്സമയ ഡിസൈനിംഗിനായി Tailwind CSS ഉപയോഗിക്കുന്നു -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ഐക്കണുകൾക്കായി Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .page-transition {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #facc15, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* ടച്ച് ടാർഗെറ്റുകൾ മെച്ചപ്പെടുത്തുന്നു */
+        button, a {
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+
+    <!-- നാവിഗേഷൻ ബാർ -->
+    <nav class="fixed top-0 w-full z-50 bg-slate-900/80 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="text-xl font-extrabold tracking-tighter">
+                <span class="text-yellow-400">ARATTU</span> <span class="text-white">ANNAN</span>
+            </div>
+            
+            <!-- ഡെസ്ക്ടോപ്പ് മെനു -->
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <button onclick="showPage('home')" class="hover:text-yellow-400 transition">Home</button>
+                <button onclick="showPage('about')" class="hover:text-yellow-400 transition">About Me</button>
+                <button onclick="showPage('collaborate')" class="hover:text-yellow-400 transition">Collaborate</button>
+                <button onclick="showPage('fans')" class="hover:text-yellow-400 transition">Fans Zone</button>
+                <button onclick="showPage('contact')" class="hover:text-yellow-400 transition">Contact Me</button>
+            </div>
+
+            <!-- മൊബൈൽ മെനു ടോഗിൾ -->
+            <button class="md:hidden p-2" onclick="toggleMobileMenu()">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        
+        <!-- മൊബൈൽ മെനു ലിങ്കുകൾ -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-white/10 px-4 py-4 space-y-4">
+            <button onclick="showPage('home')" class="block w-full text-left py-2">Home</button>
+            <button onclick="showPage('about')" class="block w-full text-left py-2">About Me</button>
+            <button onclick="showPage('collaborate')" class="block w-full text-left py-2">Collaborate</button>
+            <button onclick="showPage('fans')" class="block w-full text-left py-2">Fans Zone</button>
+            <button onclick="showPage('contact')" class="block w-full text-left py-2">Contact Me</button>
+        </div>
+    </nav>
+
+    <main class="pt-24 pb-12 max-w-6xl mx-auto px-4">
+        
+        <!-- ഹോം സെക്ഷൻ -->
+        <section id="page-home" class="page-transition space-y-12 py-10">
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="flex-1 space-y-6 text-center md:text-left">
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight">
+                        I am here to <br><span class="gradient-text">Arattu!</span>
+                    </h1>
+                    <p class="text-slate-400 text-lg md:text-xl">
+                        Santhosh Varkey, popularly known as "Arattu Annan," an internet sensation known for movie reviews and bold opinions.
+                    </p>
+                    <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                        <button onclick="showPage('collaborate')" class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 px-8 rounded-full transition shadow-lg shadow-yellow-500/20">
+                            Work With Me
+                        </button>
+                        <button onclick="showPage('fans')" class="bg-white/10 hover:bg-white/20 border border-white/10 py-3 px-8 rounded-full transition">
+                            Fan Club
+                        </button>
+                    </div>
+                </div>
+                <div class="flex-1 relative">
+                    <div class="w-64 h-64 md:w-96 md:h-96 bg-yellow-500/20 rounded-full blur-3xl absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+                    <!-- പ്രൊഫൈൽ ചിത്രം (Placeholder) -->
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80" alt="Santhosh Varkey" class="rounded-2xl shadow-2xl grayscale hover:grayscale-0 transition duration-500 border border-white/20" onerror="this.src='https://via.placeholder.com/400x500?text=Santhosh+Varkey'">
+                </div>
+            </div>
+        </section>
+
+        <!-- എബൗട്ട് സെക്ഷൻ -->
+        <section id="page-about" class="hidden page-transition space-y-8 py-10">
+            <h2 class="text-4xl font-bold border-l-4 border-yellow-500 pl-4 uppercase tracking-tighter">About Me</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card p-8 rounded-3xl space-y-4">
+                    <h3 class="text-2xl font-bold text-yellow-400">Who is Santhosh Varkey?</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        I am a person who loves cinema and speaks my mind without hesitation. Whether you criticize or praise me, I always stand firm by my opinions and perspectives. I believe in being authentic to myself and my audience.
+                    </p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl space-y-4">
+                    <h3 class="text-2xl font-bold text-yellow-400">My Journey</h3>
+                    <p class="text-slate-300 leading-relaxed">
+                        The public started calling me "Arattu Annan" after my viral review of the Mohanlal film 'Aaraattu'. Since then, I have been a prominent figure in the Kerala social media landscape, focusing on film criticism and social interactions.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- കൊളാബ്രേഷൻ സെക്ഷൻ (വാട്സ്ആപ്പ് ലിങ്കുകൾ സഹിതം) -->
+        <section id="page-collaborate" class="hidden page-transition space-y-8 py-10">
+            <h2 class="text-4xl font-bold border-l-4 border-yellow-500 pl-4 uppercase tracking-tighter">Collaborate With Me</h2>
+            <p class="text-slate-400">Professional inquiries for events and personal requests.</p>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Birthday Wish -->
+                <a href="https://wa.me/918075125116?text=Hello Annan, I would like to request a personalized birthday wish video..." target="_blank" class="glass-card p-6 rounded-3xl hover:bg-yellow-500 hover:text-black transition group">
+                    <div class="mb-4 text-yellow-500 group-hover:text-black"><i data-lucide="cake" size="40"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Birthday Wish</h3>
+                    <p class="opacity-70 text-sm">Get a unique and energetic video wish for your friends and family!</p>
+                </a>
+
+                <!-- Influencer Marketing -->
+                <a href="https://wa.me/918075125116?text=Hello Annan, I'm interested in brand promotion and influencer marketing..." target="_blank" class="glass-card p-6 rounded-3xl hover:bg-yellow-500 hover:text-black transition group">
+                    <div class="mb-4 text-yellow-500 group-hover:text-black"><i data-lucide="megaphone" size="40"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Brand Promotion</h3>
+                    <p class="opacity-70 text-sm">Boost your business visibility through my social media platforms.</p>
+                </a>
+
+                <!-- Inauguration Enquiry -->
+                <a href="https://wa.me/918075125116?text=Hello Annan, we would love to have you for an inauguration event..." target="_blank" class="glass-card p-6 rounded-3xl hover:bg-yellow-500 hover:text-black transition group">
+                    <div class="mb-4 text-yellow-500 group-hover:text-black"><i data-lucide="scissors" size="40"></i></div>
+                    <h3 class="text-xl font-bold mb-2">Inaugurations</h3>
+                    <p class="opacity-70 text-sm">Book me for the grand opening of your shop, showroom, or establishment.</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- ഫാൻസ്‌ സോൺ (ലോഗിൻ / സൈൻ അപ്പ്) -->
+        <section id="page-fans" class="hidden page-transition space-y-8 py-10">
+            <h2 class="text-4xl font-bold border-l-4 border-yellow-500 pl-4 uppercase tracking-tighter">Fans Zone</h2>
+            
+            <!-- ലോഗിൻ കണ്ടെയ്നർ -->
+            <div id="fans-auth-container">
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- ലോഗിൻ ഫോം -->
+                    <div id="login-view" class="flex-1 glass-card p-8 rounded-3xl space-y-6">
+                        <h3 class="text-2xl font-bold text-yellow-400">Fan Club Login</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-slate-400 mb-1">Email Address</label>
+                                <input type="email" id="login-email" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 focus:outline-none focus:border-yellow-500 transition" placeholder="name@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-400 mb-1">Password</label>
+                                <input type="password" id="login-pass" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 focus:outline-none focus:border-yellow-500 transition" placeholder="••••••••">
+                            </div>
+                            <button onclick="handleLogin()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-xl transition shadow-lg">Sign In</button>
+                        </div>
+                        <p class="text-center text-sm text-slate-400">New here? <button onclick="toggleAuthView('signup')" class="text-yellow-400 font-bold hover:underline">Join the Army</button></p>
+                    </div>
+
+                    <!-- സൈൻ അപ്പ് ഫോം -->
+                    <div id="signup-view" class="hidden flex-1 glass-card p-8 rounded-3xl space-y-6">
+                        <h3 class="text-2xl font-bold text-yellow-400">Join the Army</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm text-slate-400 mb-1">Full Name</label>
+                                <input type="text" id="signup-name" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 focus:outline-none focus:border-yellow-500 transition" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-400 mb-1">Email Address</label>
+                                <input type="email" id="signup-email" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 focus:outline-none focus:border-yellow-500 transition" placeholder="email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-slate-400 mb-1">Password</label>
+                                <input type="password" id="signup-pass" class="w-full bg-slate-900 border border-white/10 rounded-xl p-3 focus:outline-none focus:border-yellow-500 transition" placeholder="Create password">
+                            </div>
+                            <button onclick="handleSignup()" class="w-full bg-yellow-500 hover:bg-yellow-600 text-black font-bold py-3 rounded-xl transition shadow-lg">Create Fan Account</button>
+                        </div>
+                        <p class="text-center text-sm text-slate-400">Already a member? <button onclick="toggleAuthView('login')" class="text-yellow-400 font-bold hover:underline">Log In</button></p>
+                    </div>
+
+                    <div class="flex-1 flex flex-col justify-center items-center text-center p-8 bg-yellow-500/5 rounded-3xl">
+                        <div class="bg-yellow-500/20 p-6 rounded-full mb-6">
+                            <i data-lucide="award" size="64" class="text-yellow-400"></i>
+                        </div>
+                        <h3 class="text-3xl font-black mb-4 uppercase">Unlock Elite Perks</h3>
+                        <p class="text-slate-400">Become a verified fan to get exclusive review leaks, behind-the-scenes content, and direct interaction with Annan.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ലോഗിൻ ചെയ്ത ശേഷമുള്ള ഡാഷ്‌ബോർഡ് -->
+            <div id="fans-dashboard" class="hidden space-y-8">
+                <div class="glass-card p-8 rounded-3xl flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-20 h-20 bg-yellow-500 rounded-full flex items-center justify-center text-black shadow-inner">
+                        <i data-lucide="user-check" size="32"></i>
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-3xl font-bold">Hello, <span id="user-display-name" class="text-yellow-400">Fan</span>!</h3>
+                        <p class="text-slate-400">You are an official member of the Arattu Army.</p>
+                    </div>
+                    <div class="px-6 py-2 bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 rounded-full font-bold text-sm">
+                        GOLD MEMBER
+                    </div>
+                    <button onclick="handleLogout()" class="text-slate-500 hover:text-red-500 transition text-sm flex items-center gap-1">
+                        <i data-lucide="log-out" size="14"></i> Sign Out
+                    </button>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card p-8 rounded-3xl border-t-4 border-yellow-500">
+                        <h4 class="text-xl font-bold mb-3">Today's Special Message</h4>
+                        <p class="italic text-slate-300">"My dear fans, always be courageous in sharing your true opinions. Stay mass!"</p>
+                    </div>
+                    <div class="glass-card p-8 rounded-3xl border-t-4 border-yellow-500">
+                        <h4 class="text-xl font-bold mb-3">Review Insider</h4>
+                        <p class="text-slate-300">New video dropping at 6 PM today. It's going to be an 'Arattu' review!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- കോൺടാക്ട് സെക്ഷൻ -->
+        <section id="page-contact" class="hidden page-transition space-y-8 py-10">
+            <h2 class="text-4xl font-bold border-l-4 border-yellow-500 pl-4 uppercase tracking-tighter">Contact Me</h2>
+            <div class="max-w-lg mx-auto glass-card p-10 rounded-3xl space-y-8">
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-6">
+                        <div class="bg-yellow-500 p-4 rounded-2xl text-black shadow-lg"><i data-lucide="phone"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">WhatsApp</p>
+                            <p class="text-xl font-bold">+91 80751 25116</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-6">
+                        <div class="bg-yellow-500 p-4 rounded-2xl text-black shadow-lg"><i data-lucide="mail"></i></div>
+                        <div>
+                            <p class="text-xs text-slate-500 uppercase font-bold tracking-widest">Business Email</p>
+                            <p class="text-xl font-bold">santhoshvarkey@email.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="pt-8 border-t border-white/10">
+                    <p class="mb-6 text-center text-slate-400 font-medium">Connect with me on Social Media</p>
+                    <div class="flex justify-center space-x-8">
+                        <a href="#" class="text-slate-400 hover:text-yellow-400 transition transform hover:scale-110"><i data-lucide="facebook" size="28"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-yellow-400 transition transform hover:scale-110"><i data-lucide="instagram" size="28"></i></a>
+                        <a href="#" class="text-slate-400 hover:text-yellow-400 transition transform hover:scale-110"><i data-lucide="youtube" size="28"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-20 py-12 text-center border-t border-white/5 text-slate-500 text-sm">
+        <p class="font-bold text-slate-400 mb-2">ARATTU ANNAN OFFICIAL PORTFOLIO</p>
+        <p>&copy; 2024. Designed for the Army.</p>
+    </footer>
+
+    <!-- ടോസ്റ്റ് നോട്ടിഫിക്കേഷൻ -->
+    <div id="toast" class="fixed bottom-10 left-1/2 -translate-x-1/2 bg-yellow-500 text-black font-black px-8 py-4 rounded-2xl shadow-2xl transition duration-500 transform translate-y-32 opacity-0 z-[100]"></div>
+
+    <script>
+        // Lucide ഐക്കണുകൾ ആക്ടിവേറ്റ് ചെയ്യുന്നു
+        lucide.createIcons();
+
+        // പേജ് നാവിഗേഷൻ
+        function showPage(pageId) {
+            const pages = ['home', 'about', 'collaborate', 'fans', 'contact'];
+            pages.forEach(id => {
+                document.getElementById('page-' + id).classList.add('hidden');
+            });
+            document.getElementById('page-' + pageId).classList.remove('hidden');
+            window.scrollTo(0, 0);
+            document.getElementById('mobile-menu').classList.add('hidden');
+        }
+
+        // മൊബൈൽ മെനു ടോഗിൾ
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // ഓതന്റിക്കേഷൻ ലോജിക് (Simulated)
+        let user = null;
+
+        function toggleAuthView(view) {
+            document.getElementById('login-view').classList.toggle('hidden', view === 'signup');
+            document.getElementById('signup-view').classList.toggle('hidden', view === 'login');
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-pass').value;
+
+            if (!email || !pass) {
+                showToast("Please enter your credentials!");
+                return;
+            }
+
+            user = { name: email.split('@')[0], email: email };
+            updateUI();
+            showToast("Welcome to the Fan Club!");
+        }
+
+        function handleSignup() {
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const pass = document.getElementById('signup-pass').value;
+
+            if (!name || !email || !pass) {
+                showToast("Please fill in all details!");
+                return;
+            }
+
+            user = { name: name, email: email };
+            updateUI();
+            showToast("Account Created! You are now a Member.");
+        }
+
+        function handleLogout() {
+            user = null;
+            updateUI();
+            showToast("Logged out successfully.");
+        }
+
+        function updateUI() {
+            const authDiv = document.getElementById('fans-auth-container');
+            const dashDiv = document.getElementById('fans-dashboard');
+            const nameSpan = document.getElementById('user-display-name');
+
+            if (user) {
+                authDiv.classList.add('hidden');
+                dashDiv.classList.remove('hidden');
+                nameSpan.innerText = user.name;
+            } else {
+                dashDiv.classList.add('hidden');
+                authDiv.classList.remove('hidden');
+                toggleAuthView('login');
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.remove('translate-y-32', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-32', 'opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
